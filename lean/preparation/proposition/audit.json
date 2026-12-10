@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The modulus two is included. The preliminary game definition excludes zero and one even though Table 1 later lists a modulus-one row.",
+      "clause": "modulus-and-position",
+      "conclusion": "For each modulus and position meeting the remaining hypotheses, the three factors are required to have that same modulus.",
+      "definitions": "DucciPosition n is the set of functions from ZMod 4 to ZMod n, which is the fourfold Cartesian product of residues with coordinates indexed cyclically.",
+      "dependencies": "The modulus and residue domain come from section 1 on page 2. The order of coordinates is the representative convention in section 3.",
+      "hypotheses": "Section 1 specifies an integer modulus at least two, so restricting the Lean binder to naturals preserves every modulus in the paper.",
+      "nonvacuity": "At modulus two the all-zero tuple is periodic under the given update, so the domain contains an input satisfying the subsequent nonunit condition.",
+      "quantifiers": "The modulus is universally quantified, and at each allowed modulus the claim ranges over every ordered periodic position.",
+      "scope_and_credit": "This clause is the domain of Fellman and Klyve’s Conjecture 1. The Lean encoding uses four cyclically indexed ordered coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index after corner three is corner zero, which gives the final coordinate da and preserves the specified wraparound.",
+      "clause": "game-move",
+      "conclusion": "The ordered output is the first times second, second times third, third times fourth, and fourth times first entry.",
+      "definitions": "Index addition in ZMod 4 advances one corner cyclically, and multiplication in ZMod n gives the residue at that corner.",
+      "dependencies": "The update is displayed in section 1 on page 2. Quotienting by square symmetries in section 2 preserves its induced action.",
+      "hypotheses": "The update is defined even at zero divisors and arbitrary transient positions. Periodicity enters as a separate hypothesis on the subject of the conjecture.",
+      "nonvacuity": "At modulus two the input (1,0,0,0) is a legitimate position and maps to (0,0,0,0) in one move.",
+      "quantifiers": "The update acts on every position at each modulus, and the formula applies at each of the four corners.",
+      "scope_and_credit": "The modular multiplication game is the variant studied by Fellman and Klyve. The fixed Lean model has exactly four corners.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fixed points have return time one. Strict positivity excludes the identity iterate as a witness for a transient starting position.",
+      "clause": "periodic-orbit",
+      "conclusion": "Exact periodicity selects the same representatives of cycle classes and supports the ordered tuple equality used for their product.",
+      "definitions": "Function iteration models repeated moves. The forward iterates of an exact periodic position are precisely the positions on its ordered orbit.",
+      "dependencies": "Page 3 gives the symmetry convention and the return condition. Page 2 illustrates an exact return obtained after a larger number of steps.",
+      "hypotheses": "A symmetry return suffices in section 2. The move intertwines rotation and reflection via the automorphism sending a reflection to the next reflection, so a return iterate permutes the finite symmetry class and a positive multiple returns exactly.",
+      "nonvacuity": "The all-zero tuple has return time one at every allowed modulus. For example (2,2,2,2) modulo four reaches zero and never returns.",
+      "quantifiers": "Some positive integer return time exists for each periodic position. The target never quantifies over an orbit length being minimal.",
+      "scope_and_credit": "This clause identifies cycle membership and preserves Fellman and Klyve’s scope. It makes no claim about lengths measured up to symmetry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is a nonunit at all allowed moduli. At a prime modulus it is the sole nonunit, and the all-zero periodic tuple stays in scope.",
+      "clause": "cocomposite",
+      "conclusion": "The factorization is required for each cocomposite input. The companion theorem for coprime cycles has its own distinct hypothesis.",
+      "definitions": "The units of ZMod n are the residues relatively prime to n, and IsUnit is the ring predicate for having a multiplicative inverse.",
+      "dependencies": "Section 2 on page 4 defines the two types of cycle and Lemma 2 shows that a periodic tuple cannot mix units and nonunits.",
+      "hypotheses": "The nonunit test is imposed on the periodic input u. Two nonunits multiply to a nonunit in this commutative ring, so all iterates retain the property.",
+      "nonvacuity": "Already at modulus six the constant tuple (3,3,3,3) is a periodic nonzero example with four nonunit residues.",
+      "quantifiers": "Every corner of the input position is required to have a nonunit residue, for each periodic position under consideration.",
+      "scope_and_credit": "The entrywise nonunit premise separates Conjecture 1 from the authors’ Theorem 13, even though the cited later proof uses a stronger construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Diagonal tuples can lie on a longer cycle. For example modulo seven the all-two tuple alternates with the all-four tuple.",
+      "clause": "constant-factor",
+      "conclusion": "The first witness belongs to a constant cycle in the sense that all positions on its orbit have equal coordinates.",
+      "definitions": "The expression ducciDiagonal a is the position constantly equal to a over the four corners, with no restriction on a being a unit.",
+      "dependencies": "Section 2, Lemma 3 and the following definition on page 4 give constancy of the orbit. Diagonality is invariant under square symmetry.",
+      "hypotheses": "The constant factor must itself be periodic. Having equal coordinates preserves diagonality under a move but alone does not imply periodicity.",
+      "nonvacuity": "The zero diagonal is a possible constant witness, and modulo seven the all-two diagonal supplies a non-fixed constant-cycle position.",
+      "quantifiers": "For each iterate, including iterate zero, there is one residue shared by its four coordinates. That residue can depend on the iterate.",
+      "scope_and_credit": "Fellman and Klyve define a constant cycle by equal entries within each tuple. The target preserves the distinction between an orbit and a fixed point.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Time zero and the unit one are allowed. A symmetry that places the unit pair at corners zero and two produces a canonical generator after two moves, with an inverse pair again.",
+      "clause": "generator-factors",
+      "conclusion": "Both B and C must lie on generator cycles. Each may be any member of its qualifying orbit, since a future iterate suffices.",
+      "definitions": "The tuple has one at corners zero and two, the unit at corner one, and its multiplicative inverse at corner three.",
+      "dependencies": "Section 7, page 13 defines the generator tuple and cycle. The phase change follows from the section 1 move and is also illustrated in Theorem 8.",
+      "hypotheses": "The witness is periodic, so any generator tuple reached on its orbit is periodic as required by the source. The unit binder ensures a valid inverse.",
+      "nonvacuity": "The all-one tuple is a periodic generator with unit one for each allowed n, so generator-cycle membership is nonempty even at modulus two.",
+      "quantifiers": "For each generator-cycle witness there exist an orbit time and a unit. The two witnesses may have different times and units.",
+      "scope_and_credit": "The generator condition is the one used by Fellman and Klyve in Conjecture 1. It permits coincident factor cycles, as does the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-zero input can use an all-zero constant factor and the all-one generator twice. The product is allowed to have zero divisors.",
+      "clause": "ordered-factorization",
+      "conclusion": "The target asserts the affirmative factorization in Conjecture 1 for each ordered representative, exactly as the source uses representative products in Theorem 13.",
+      "definitions": "The product is pointwise ring multiplication A i * B i * C i, so equality is an identity of ordered four-tuples.",
+      "dependencies": "Section 3 on pages 5–6 specifies ordered multiplication, and section 7 uses three ordered representatives in the proof of the coprime analogue.",
+      "hypotheses": "The premise is a periodic input with four nonunit entries. The factor classes are constraints on the witnesses, and no distinctness or nontriviality premise is added.",
+      "nonvacuity": "Modulo two these three tuples meet all the witness conditions and their product is zero, demonstrating a complete admissible instance.",
+      "quantifiers": "For every eligible u there exist three positions at its modulus. Their memberships and their ordered product equality must hold simultaneously.",
+      "scope_and_credit": "Conjecture 1 belongs to Fellman and Klyve, who report finite checks through 161. TrureTuring supplies the later affirmative declaration for the frozen domain.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "06cb6e73f30f3be4172c3b09abbfa545ecb764aab49aeed049e6b73c0acc5d6c",
+  "repository": "lean4human/L4H-20261210-112350-E0D8-DucciCocompositeCycleFactorization",
+  "reviewer_operation": "site-review-oiWtj-UL1QSWqSnUAMN4z5OHd1OcA0o3835IMsIo5MM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven clauses cover the modulus and ordered tuple space, the game move, positive return, nonunit premise, constant-cycle membership, generator-cycle membership, and the complete ordered three-factor conclusion. Section 3 and the ordered formulation of Theorem 13 justify representative equality. An exact return is equivalent to a return up to symmetry, and advancing an off-phase symmetric generator by two steps recovers the canonical shape. No bound, uniqueness condition, or deletion of trivial cycles is present in Conjecture 1.",
+  "source_digest": "27543f8f57a8916590fe2f52296aec6bb73a66e3b6fe11f28a985c4e218937bb",
+  "target_id": "proposition"
+}
