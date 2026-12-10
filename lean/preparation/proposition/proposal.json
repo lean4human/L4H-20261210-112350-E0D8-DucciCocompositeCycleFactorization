@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 2$, prove that each periodic position $u\\in(\\mathbb Z/n\\mathbb Z)^4$",
+      "id": "modulus-and-position",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n → ∀ u : DucciPosition n, ducciPeriodic u →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "One move sends the ordered tuple $(a,b,c,d)$ to $(ab,bc,cd,da)$ modulo $n$.",
+      "id": "game-move",
+      "lean_fragment": "def ducciStep {n : ℕ} (u : DucciPosition n) : DucciPosition n :=\n  fun i => u i * u (i + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A position is periodic when a positive number of moves returns it to itself. Its cycle consists of the positions on that orbit.",
+      "id": "periodic-orbit",
+      "lean_fragment": "∃ L : ℕ, 0 < L ∧ ducciStep^[L] u = u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A cycle is cocomposite if its entries are all nonunits",
+      "id": "cocomposite",
+      "lean_fragment": "(∀ i : DucciCorner, ¬ IsUnit (u i)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "constant if every position on the cycle has four equal entries.",
+      "id": "constant-factor",
+      "lean_fragment": "ducciPeriodic u ∧ ∀ m : ℕ, ∃ a : ZMod n, ducciStep^[m] u = ducciDiagonal a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A generator cycle contains a periodic tuple $(1,x,1,x^{-1})$, where $x$ is a unit modulo $n$.",
+      "id": "generator-factors",
+      "lean_fragment": "ducciPeriodic u ∧ ∃ (m : ℕ) (x : (ZMod n)ˣ), ducciStep^[m] u = ducciGenerator x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "can be written as $u=A\\cdot B\\cdot C$, with multiplication taken coordinatewise. Here $A$ belongs to a constant cycle, and $B$ and $C$ each belong to a generator cycle.",
+      "id": "ordered-factorization",
+      "lean_fragment": "∃ A B C : DucciPosition n,\n      ducciInDiagonalCycle A ∧ ducciInGeneratorCycle B ∧ ducciInGeneratorCycle C ∧\n        u = ducciProduct A B C",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3fdf479e55fb0afb4173c9da3ef126006027ea6e",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the full conjecture at every permitted modulus, using periodic ordered tuples and an exact coordinatewise equality. It isolates the cocomposite assertion from the separate coprime theorem.",
+      "credit": "Tasha Fellman and Dominic Klyve posed Conjecture 1 in INTEGERS 23 (2023), A86, page 14, and report tests through modulus 161. They proved Theorem 13 for coprime cycles. The cited fixed TrureTuring declaration supplies the later affirmative Lean proof of Conjecture 1.",
+      "motivation": "The conjecture would describe each cocomposite orbit by simpler factors whose iterates can be followed separately. It extends the kind of decomposition the paper obtains for coprime positions to entries such as zero divisors.",
+      "statement": "For every integer $n\\ge 2$, prove that each periodic position $u\\in(\\mathbb Z/n\\mathbb Z)^4$ with four nonunit entries can be written as $u=A\\cdot B\\cdot C$, with multiplication taken coordinatewise. Here $A$ belongs to a constant cycle, and $B$ and $C$ each belong to a generator cycle.",
+      "title": "Fellman and Klyve’s Ducci four-number game conjecture on cocomposite cycle factorization"
+    },
+    "zh": {
+      "contribution": "冻结目标在原文允许的每个模数上陈述完整猜想，以有序周期四元组表达循环成员，并要求三个因子的逐坐标乘积精确等于原四元组。",
+      "credit": "Tasha Fellman 与 Dominic Klyve 在 INTEGERS 23（2023）文章 A86 第 14 页提出猜想 1，报告检验至模数 161，并在定理 13 中证明互素情形。所引固定 TrureTuring 声明给出该非单位元猜想的后续肯定 Lean 解答。",
+      "motivation": "该猜想用演化规律较简单的因子描述每个非单位元循环，把论文已在互素情形得到的分解推广到含零因子的情形。",
+      "statement": "证明对任意整数 $n\\ge 2$，若周期四元组 $u\\in(\\mathbb Z/n\\mathbb Z)^4$ 的四个分量都不是单位元，则可将它逐坐标分解为 $u=A\\cdot B\\cdot C$，其中 $A$ 属于一个常值循环，$B$ 和 $C$ 各属于一个生成循环。",
+      "title": "Fellman 与 Klyve 的杜奇四数游戏猜想：非单位元循环的分解"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-112350-E0D8-DucciCocompositeCycleFactorization",
+  "review_scope": {
+    "boundary_cases": "The all-zero cycle is included, positive return intervals permit fixed points, and the unit one is allowed in either generator. Diagonal entries can vary with time.",
+    "correspondence": {
+      "conclusion": "There are ordered factors of the same modulus, belonging to one constant cycle and two generator cycles respectively, whose coordinatewise product is the given tuple.",
+      "correspondence": "An ordered tuple has an exact return if its symmetry class returns, because the return iterate permutes the finite symmetry orbit. Generator orientation can be aligned by continuing the orbit, and the paper multiplies ordered representatives.",
+      "definitions": "Sections 1–3 give the modular update, cycle membership, all-nonunit and constant cycles, and ordered multiplication. Section 7, page 13 gives the generator shape and membership.",
+      "hypotheses": "The game is played modulo an integer at least two. The input lies in a cycle and its four entries are all nonunits, as required by section 2.",
+      "reviewer": "site-review-oiWtj-UL1QSWqSnUAMN4z5OHd1OcA0o3835IMsIo5MM",
+      "scope": "The frozen target is Conjecture 1 affirmatively stated. Theorem 13 is the coprime companion, the next paragraph gives an equivalent route, and the finite-exponent abelian group exercise is a separate extension.",
+      "source_statement": "Fellman and Klyve, section 7, Conjecture 1, printed and PDF page 14, ask for the factorization of every cocomposite cycle into one constant cycle and two generating cycles."
+    },
+    "dependencies": "Source matching uses section 1, section 2 and Lemmas 2–3, section 3’s ordered product convention, and section 7’s generator definition. The frozen target imports Mathlib.",
+    "domains": "Moduli are naturals at least two, position coordinates are residues in ZMod n, corners are ZMod 4, iterate indices are naturals, and generator parameters are units of ZMod n.",
+    "nonvacuity": "For example at modulus six the periodic tuple (3,3,3,3) has four nonunit entries and factors using itself and the all-one generator twice.",
+    "preparer": "site-publication-3fdf479e55fb0afb4173c9da3ef126006027ea6e",
+    "reviewer": "site-review-oiWtj-UL1QSWqSnUAMN4z5OHd1OcA0o3835IMsIo5MM",
+    "source_sha256": "27543f8f57a8916590fe2f52296aec6bb73a66e3b6fe11f28a985c4e218937bb",
+    "target_digest": "3052842eec8ed697a7a9f9e5b40909cbcd085220e04dffbb14e837ec5615e190"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tasha Fellman",
+      "Dominic Klyve"
+    ],
+    "locator": "§7, Conjecture 1, printed p. 14 (PDF p. 14). Definitions are in §2, pp. 3–4, and §7, p. 13. The ordered coordinatewise product is defined in §3, p. 5.",
+    "path": "README.md",
+    "prior_credit": "Fellman and Klyve posed Conjecture 1, proved the coprime case in Theorem 13 (pp. 13–14), and reported checking the cocomposite case for all moduli through 161. The cited fixed TrureTuring Lean declaration proves the full cocomposite conjecture.",
+    "revision": "3fdf479e55fb0afb4173c9da3ef126006027ea6e",
+    "sha256": "27543f8f57a8916590fe2f52296aec6bb73a66e3b6fe11f28a985c4e218937bb"
+  },
+  "source_digest": "27543f8f57a8916590fe2f52296aec6bb73a66e3b6fe11f28a985c4e218937bb",
+  "sources": {
+    "README.md": {
+      "sha256": "27543f8f57a8916590fe2f52296aec6bb73a66e3b6fe11f28a985c4e218937bb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev DucciCorner : Type := ZMod 4\n\nabbrev DucciPosition (n : ℕ) : Type := DucciCorner → ZMod n\n\ndef ducciStep {n : ℕ} (u : DucciPosition n) : DucciPosition n :=\n  fun i => u i * u (i + 1)\n\ndef ducciPeriodic {n : ℕ} (u : DucciPosition n) : Prop :=\n  ∃ L : ℕ, 0 < L ∧ ducciStep^[L] u = u\n\ndef ducciDiagonal {n : ℕ} (a : ZMod n) : DucciPosition n :=\n  fun _ => a\n\ndef ducciInDiagonalCycle {n : ℕ} (u : DucciPosition n) : Prop :=\n  ducciPeriodic u ∧ ∀ m : ℕ, ∃ a : ZMod n, ducciStep^[m] u = ducciDiagonal a\n\ndef ducciGenerator {n : ℕ} (x : (ZMod n)ˣ) : DucciPosition n :=\n  fun i => if i = 1 then (x : ZMod n) else if i = 3 then ((x⁻¹ : (ZMod n)ˣ) : ZMod n) else 1\n\ndef ducciInGeneratorCycle {n : ℕ} (u : DucciPosition n) : Prop :=\n  ducciPeriodic u ∧ ∃ (m : ℕ) (x : (ZMod n)ˣ), ducciStep^[m] u = ducciGenerator x\n\ndef ducciProduct {n : ℕ} (A B C : DucciPosition n) : DucciPosition n :=\n  fun i => A i * B i * C i\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n → ∀ u : DucciPosition n, ducciPeriodic u →\n    (∀ i : DucciCorner, ¬ IsUnit (u i)) →\n    ∃ A B C : DucciPosition n,\n      ducciInDiagonalCycle A ∧ ducciInGeneratorCycle B ∧ ducciInGeneratorCycle C ∧\n        u = ducciProduct A B C\n",
+    "state": "preparing",
+    "target_digest": "3052842eec8ed697a7a9f9e5b40909cbcd085220e04dffbb14e837ec5615e190"
+  },
+  "target_id": "proposition"
+}
