@@ -24,6 +24,30 @@
           "value": "这一猜想把非单位元周期四元组的演化归结为两类较简单的轨道。常值循环的各个分量同步平方，生成循环则由一个单位元及其逆元构成。"
         }
       },
+      "review": {
+        "boundary_cases": "The all-zero cycle is included, positive return intervals permit fixed points, and the unit one is allowed in either generator. Diagonal entries can vary with time.",
+        "correspondence": {
+          "conclusion": "There are ordered factors of the same modulus, belonging to one constant cycle and two generator cycles respectively, whose coordinatewise product is the given tuple.",
+          "correspondence": "An ordered tuple has an exact return if its symmetry class returns, because the return iterate permutes the finite symmetry orbit. Generator orientation can be aligned by continuing the orbit, and the paper multiplies ordered representatives.",
+          "definitions": "Sections 1–3 give the modular update, cycle membership, all-nonunit and constant cycles, and ordered multiplication. Section 7, page 13 gives the generator shape and membership.",
+          "hypotheses": "The game is played modulo an integer at least two. The input lies in a cycle and its four entries are all nonunits, as required by section 2.",
+          "reviewer": "site-review-oiWtj-UL1QSWqSnUAMN4z5OHd1OcA0o3835IMsIo5MM",
+          "scope": "The frozen target is Conjecture 1 affirmatively stated. Theorem 13 is the coprime companion, the next paragraph gives an equivalent route, and the finite-exponent abelian group exercise is a separate extension.",
+          "source_statement": "Fellman and Klyve, section 7, Conjecture 1, printed and PDF page 14, ask for the factorization of every cocomposite cycle into one constant cycle and two generating cycles."
+        },
+        "dependencies": "Source matching uses section 1, section 2 and Lemmas 2–3, section 3’s ordered product convention, and section 7’s generator definition. The frozen target imports Mathlib.",
+        "domains": "Moduli are naturals at least two, position coordinates are residues in ZMod n, corners are ZMod 4, iterate indices are naturals, and generator parameters are units of ZMod n.",
+        "evidence": {
+          "audit_sha256": "c1a30c840d1ab9fd044c83715debaaf6c86005bebf2539fd03481009921f1f97",
+          "owner_pull_request": 1,
+          "proposal_sha256": "06cb6e73f30f3be4172c3b09abbfa545ecb764aab49aeed049e6b73c0acc5d6c"
+        },
+        "nonvacuity": "For example at modulus six the periodic tuple (3,3,3,3) has four nonunit entries and factors using itself and the all-one generator twice.",
+        "preparer": "site-publication-3fdf479e55fb0afb4173c9da3ef126006027ea6e",
+        "reviewer": "site-review-oiWtj-UL1QSWqSnUAMN4z5OHd1OcA0o3835IMsIo5MM",
+        "source_sha256": "27543f8f57a8916590fe2f52296aec6bb73a66e3b6fe11f28a985c4e218937bb",
+        "target_digest": "3052842eec8ed697a7a9f9e5b40909cbcd085220e04dffbb14e837ec5615e190"
+      },
       "source": {
         "authors": [
           "Tasha Fellman",
@@ -35,7 +59,7 @@
         "revision": "3fdf479e55fb0afb4173c9da3ef126006027ea6e",
         "sha256": "27543f8f57a8916590fe2f52296aec6bb73a66e3b6fe11f28a985c4e218937bb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3052842eec8ed697a7a9f9e5b40909cbcd085220e04dffbb14e837ec5615e190"
     }
   }
