@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-112350-E0D8-DucciCocompositeCycleFactorization",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 2$, prove that each periodic position $u\\in(\\mathbb Z/n\\mathbb Z)^4$ with four nonunit entries can be written as $u=A\\cdot B\\cdot C$, with multiplication taken coordinatewise. Here $A$ belongs to a constant cycle, and $B$ and $C$ each belong to a generator cycle.",
+          "title": "Fellman and Klyve’s Ducci four-number game conjecture on cocomposite cycle factorization",
+          "value": "The conjecture reduces the study of periodic positions with nonunit entries to two simpler kinds of orbit. In a constant cycle all coordinates move by squaring, and a generator cycle is built from a unit and its inverse."
+        },
+        "zh": {
+          "statement": "证明对任意整数 $n\\ge 2$，若周期四元组 $u\\in(\\mathbb Z/n\\mathbb Z)^4$ 的四个分量都不是单位元，则可将它逐坐标分解为 $u=A\\cdot B\\cdot C$，其中 $A$ 属于一个常值循环，$B$ 和 $C$ 各属于一个生成循环。",
+          "title": "Fellman 与 Klyve 的杜奇四数游戏猜想：非单位元循环的分解",
+          "value": "这一猜想把非单位元周期四元组的演化归结为两类较简单的轨道。常值循环的各个分量同步平方，生成循环则由一个单位元及其逆元构成。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Tasha Fellman",
+          "Dominic Klyve"
+        ],
+        "locator": "§7, Conjecture 1, printed p. 14 (PDF p. 14). Definitions are in §2, pp. 3–4, and §7, p. 13. The ordered coordinatewise product is defined in §3, p. 5.",
+        "path": "README.md",
+        "prior_credit": "Fellman and Klyve posed Conjecture 1, proved the coprime case in Theorem 13 (pp. 13–14), and reported checking the cocomposite case for all moduli through 161. The cited fixed TrureTuring Lean declaration proves the full cocomposite conjecture.",
+        "revision": "3fdf479e55fb0afb4173c9da3ef126006027ea6e",
+        "sha256": "27543f8f57a8916590fe2f52296aec6bb73a66e3b6fe11f28a985c4e218937bb"
+      },
+      "state": "preparing",
+      "target_digest": "3052842eec8ed697a7a9f9e5b40909cbcd085220e04dffbb14e837ec5615e190"
+    }
+  }
 }
